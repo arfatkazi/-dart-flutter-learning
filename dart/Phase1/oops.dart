@@ -1183,10 +1183,6 @@ void main() {
 }
 
 
-*/
-
-
-
 class Employee{
   final String name;
 
@@ -1215,3 +1211,367 @@ void main(){
   print(developer.language);
   // print(developer);
 }
+*/
+
+/*Dart Mastery — Phase 6, Lesson 33
+Lesson 33 · Started
+Inheritance, extends, super, Method Overriding and Polymorphism
+Understand inheritance and is-a relationships.
+Distinguish a superclass from a subclass.
+Use extends correctly.
+Understand inherited fields and methods.
+Initialize a superclass using super.-
+Override methods with @override.
+Understand runtime polymorphism and dynamic dispatch.
+Apply method-signature compatibility rules.
+Recognize when inheritance is inappropriate.
+Build an extensible employee payroll system.
+
+
+class Vehicle {
+  final String model;
+  final String number;
+  String licenseID;
+
+  Vehicle({required this.model, required this.number, required this.licenseID});
+
+  void vehicleInfo() {
+    print('----------------------');
+    print('Model: $model');
+    print('Vehicle number: $number');
+    print('License ID: $licenseID');
+  }
+}
+
+class Bike extends Vehicle {
+  int tyreModel;
+  String exhaust;
+
+  Bike({
+    required super.model,
+    required super.number,
+    required super.licenseID,
+    required this.tyreModel,
+    required this.exhaust,
+  });
+
+  
+  @override
+  void vehicleInfo() {
+    super.vehicleInfo();
+    print('Tyre model: $tyreModel');
+    print('Exhaust: $exhaust');
+    print('----------------------');
+
+  }
+}
+
+void main() {
+  final vehicles = <Vehicle>[
+    Vehicle(model: 'Honda City', number: 'MH01AB1234', licenseID: 'L001'),
+    Bike(
+      model: 'Yamaha R15',
+      number: 'MH03EF9012',
+      licenseID: 'L003',
+      tyreModel: 101,
+      exhaust: 'Stock',
+    ),
+  ];
+
+  for (final vehicle in vehicles) {
+    vehicle.vehicleInfo();
+    
+  }
+}
+
+
+// [1] PARENT CLASS / SUPERCLASS
+
+
+class Animal{
+
+  // [2] INSTANCE METHOD
+  void eat() {
+    print('Animal is eating');
+  }
+
+}
+
+
+class Cat extends Animal{
+  void sound(){
+    print("Meow Meow");
+  }
+}
+
+
+class Dog extends Animal{
+  void bark(){
+    print('Dog is barking!');
+  }
+}
+
+
+void main(){
+
+  // obejct creation
+
+    final dog = Dog();
+    final cat = Cat();
+
+  //  INHERITED METHOD CALL
+
+    dog.eat();
+
+    dog.bark();
+
+    cat.eat();
+    cat.sound();
+
+}
+
+
+
+
+
+
+
+
+class Employee{
+  String name;
+  String employeeId;
+
+  Employee({
+    required this.name,
+    required this.employeeId,
+  });
+
+
+  void displayInfo(){
+    print('Name: $name');
+    print('ID: $employeeId');
+  }
+}
+
+// SubClass
+class Developer extends Employee{
+  String programmingLanguage;
+
+  Developer({
+    required super.name,
+    required super.employeeId,
+    required this.programmingLanguage,
+
+  });
+   
+   
+   void writeCode() {
+    super.displayInfo();
+    print('$name is coding in $programmingLanguage');
+  }
+}
+
+
+void main(){
+  // final employees = <Employee>[
+  //     Developer(name: 'Arfat', employeeId: 'H2-1101', programmingLanguage: 'Python'),
+  // ];
+
+  final developer = Developer(name: 'Arfat', employeeId: 'H2-1101', programmingLanguage: 'Python');
+
+  // developer.displayInfo();
+  developer.writeCode();
+
+
+
+
+
+  // SuperClass
+
+class Vehicle {
+  final String model;
+  final String number;
+  String licenseID;
+
+  Vehicle({required this.model, required this.number, required this.licenseID});
+
+  void vehicleInfo() {
+    print('----------------------');
+    print('Model: $model');
+    print('Vehicle number: $number');
+    print('License ID: $licenseID');
+  }
+}
+
+class Bike extends Vehicle {
+  int tyreModel;
+  String exhaust;
+
+  Bike({
+    required super.model,
+    required super.number,
+    required super.licenseID,
+    required this.tyreModel,
+    required this.exhaust,
+  });
+
+  @override
+  void vehicleInfo() {
+    print('Bike Model: $model');
+  }
+
+  void bikeInfo() {
+    super.vehicleInfo();
+    print('Tyre model: $tyreModel');
+    print('Exhaust: $exhaust');
+    print('----------------------');
+  }
+}
+
+void main() {
+  // final vehicles = <Vehicle>[
+  //   Vehicle(model: 'Honda City', number: 'MH01AB1234', licenseID: 'L001'),
+  //   Bike(
+  //     model: 'Yamaha R15',
+  //     number: 'MH03EF9012',
+  //     licenseID: 'L003',
+  //     tyreModel: 101,
+  //     exhaust: 'Stock',
+  //   ),
+  // ];
+
+  // for (final vehicle in vehicles) {
+  //   vehicle.vehicleInfo();
+
+  // }
+
+
+  final car = Vehicle(model: 'Honda City', number: 'MH01AB1234', licenseID: 'L001');
+
+  final bike = Bike(
+    model: 'Yamaha R15',
+    number: 'MH03EF9012',
+    licenseID: 'L003',
+    tyreModel: 101,
+    exhaust: 'Stock',
+  );
+
+
+  bike.bikeInfo();
+  car.vehicleInfo();
+}
+
+   // PARENT CLASS
+class Animal {
+  void makeSound() {
+    print('Some animal sound');
+  }
+}
+
+// CHILD CLASS 1
+class Dog extends Animal {
+  @override
+  void makeSound() {
+    print('Woof!');
+  }
+}
+
+// CHILD CLASS 2
+class Cat extends Animal {
+  @override
+  void makeSound() {
+    print('Meow!');
+  }
+}
+
+
+void main(){
+  Animal first = Dog();
+  Animal second = Cat();
+
+  first.makeSound();
+  second.makeSound();
+
+
+  /*- Animal is the static type of first.
+- Dog() creates the actual object.
+- Dog is the runtime type.
+- first.makeSound() invokes the overridden Dog implementation.
+This is runtime polymorphism, also called dynamic method dispatch.
+
+
+
+
+
+
+
+
+
+
+class Notification{
+  void send() {
+    print('Sending  notification');
+  }
+}
+
+
+class SmsNotification extends Notification{
+  @override
+  void send(){
+    print('Sending SMS');
+  }
+  
+}
+
+
+class EmailNotification extends Notification{
+  @override
+  void send(){
+    print('Sending email ');
+  }
+}
+
+
+
+
+void main(){
+   // LIST WITH A COMMON STATIC ELEMENT TYPE
+  final List<Notification> notifications = [
+    EmailNotification(),
+    SmsNotification(),
+  ];
+
+
+  for(final notification in notifications ){
+    notification.send();
+  }
+}
+
+*/
+}
+
+
+}
+
+
+
+
+
+// class Employee{
+//   String get role => 'Employee';
+// }
+
+
+// class Developer extends Employee{
+//   @override 
+//   String get role => 'Software Engineer';
+// }
+
+
+// void main(){
+//   Employee employee  = Developer();
+//   print(employee.role);
+// }
+*/
+
+
