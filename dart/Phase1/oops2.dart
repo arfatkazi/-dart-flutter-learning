@@ -302,9 +302,6 @@ void main() {
 
 }*/
 
-
-
-
 /*
 
 
@@ -575,6 +572,193 @@ Instead, it has an Engine.
 
 This is known as the has-a relationship.
 
+
+
+
+
+
+
+
+
+
+class Engine{
+  void start(){
+    print('Engine start');
+  }
+}
+
+
+
+class Car{
+  final Engine engine;
+  Car(this.engine);
+
+  void startCar(){
+    engine.start();
+    print('Car is ready');
+  }
+The Car does not extend Engine.
+
+Instead, it has an Engine.
+
+This is known as the has-a relationship.
+} 
+
+
+class Engine{
+  void start(){
+    print('Engine Started');
+  }
+}
+
+
+class Car{
+  final Engine engine;
+
+  Car(this.engine);
+
+  void startCar(){
+      engine.start();
+        print('Car started');
+      
+  }
+
+}
+
+
+void main(){
+  final engine = Engine();
+
+  final car = Car(engine);
+
+
+  car.startCar();
+}
+
+
+
+
+
+
+
+
+
+Real Flutter development use cases
+Understanding these concepts prepares you for Flutter architecture.
+Technique	Flutter application example
+Inheritance	Creating a StatefulWidget subclass
+Mixin	Reusing framework lifecycle or animation-related behavior, where supported
+Interface	Defining a repository contract for data access
+Composition	Providing a repository to a ViewModel
+Dependency injection	Supplying fake API clients during testing
+
  */
 
+/*
 
+
+
+
+
+
+
+
+
+
+
+
+class Product{
+ String product;
+  int price;
+  int quantity;
+
+
+  Product({
+    required this.product,
+    required this.price,
+    required this.quantity,
+  });
+
+void displayDetails(){
+  print(' Product: $product');
+  print(' Price: ₹$price');
+  print(' Quantity: $quantity');
+
+}
+
+
+int calculateTotal(){
+  return price * quantity;
+}
+
+
+
+}
+
+
+void main(){
+  final product = Product(product: 'Wireless Mouse', price: 1500, quantity: 5);
+
+  product.displayDetails();
+
+  final total = product.calculateTotal();
+  
+  print(" Total: $total");
+  
+}
+
+
+
+ */
+
+// practicising
+
+class Employee {
+  String name;
+  int id;
+  String department;
+  int salary;
+
+  Employee({
+    required this.name,
+    required this.id,
+    required this.department,
+    required this.salary,
+  });
+
+  void displayInfo() {
+    print('-----------------');
+    print('Employee ID: $id');
+    print('Name: $name');
+    print('Department: $department');
+    print('Monthly Salary: ₹$salary');
+  }
+
+  int calculateAnnualSalary() {
+    return salary * 12;
+  }
+}
+
+void main() {
+  final emp1 = Employee(
+    name: 'Rahul',
+    id: 101,
+    department: 'IT',
+    salary: 30000,
+  );
+  final emp2 = Employee(
+    name: 'Mufiq',
+    id: 102,
+    department: 'HR',
+    salary: 45000,
+  );
+
+  emp1.displayInfo();
+  final empAnnual1 = emp1.calculateAnnualSalary();
+
+  print('Annual Salary: $empAnnual1');
+
+  emp2.displayInfo();
+  final empAnnual2 = emp2.calculateAnnualSalary();
+  print('Annual Salary: $empAnnual2');
+}
