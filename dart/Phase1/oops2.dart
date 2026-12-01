@@ -145,5 +145,436 @@ void main() {
   sender.send('Welcome');
 }
 
-*/
+
+
+ practice
+// interface
+
+abstract interface class NotificationSender{
+  void send(String message);
+}
+
+
+
+class EmailSender  implements NotificationSender{
+  @override
+  void send(String message){
+    print("Email: $message");
+  }
+}
+
+
+
+class SmsSender implements NotificationSender{
+  @override
+  void send(String message){
+    print("SMS: $message");
+  }
+}
+
+
+
+void main(){
+  NotificationSender sender = EmailSender();
+
+  sender.send("Welcome to the world");
+
+  sender.send("How are you");
+}
+
+// extends means you inherit behavior.
+
+
+// implements means you promise to provide the required behavior, without inheriting its implementation.
+
+
+
+
+
+
+
+
+
+
+
+
+// practice 
+
+abstract interface class IncidentRepository {
+  int get incidentCount;
+
+  String findById(String id);
+}
+
+
+
+class MemoryIncidentRepository implements IncidentRepository{
+ final Map<String,String> _incidents = {
+      'INC-101': 'Fire alarm',
+    'INC-102': 'Medical assistance',
+  };
+
+
+  @override
+  int get incidentCount  => _incidents.length;
+  
+  @override
+  String findById(String id){
+    return _incidents[id] ?? 'Not Found';
+  }
+
+}
+
+void main(){
+  IncidentRepository repository  = MemoryIncidentRepository();
+
+  print(repository.findById('INC-101'));
+
+  print(repository.incidentCount);
+
+
+  abstract interface class VolumeControl{
+  int get volume;
+  set volume(int newVolume);
+
+
+}
+
+class Speaker implements VolumeControl{
+  int _volume = 50;
+
+ @override
+ int get volume => _volume;
+
+
+@override
+set volume(int newVolume){
+  if(newVolume < 0 || newVolume > 100){
+    throw RangeError.range(newVolume, 0, 100);
+
+  }
+
+  _volume = newVolume;
+}
+}
+
+Implementing multiple interfaces
+
+
+
+// FIRST INTERFACE
+abstract interface class Printable{
+  void printDocument();
+}
+
+// SECOND INTERFACE
+abstract interface class Scannable {
+  void scanDocument();
+}
+
+class MultiFunctionPrinter implements Printable, Scannable{
+  @override
+  void printDocument(){
+       print('Printing...');
+  }
+
+
+   @override
+  void scanDocument() {
+    print('Scanning...');
+  }
+
+
+}
+
+void main() {
+  final printer = MultiFunctionPrinter();
+
+  printer.printDocument();
+  printer.scanDocument();
+}
+
+
+
+
+
+
+
+}*/
+
+
+
+
+/*
+
+
+Dart Mastery — Phase 6, Lesson 35
+Lesson 35 · Started
+
+
+
+Mixins, Composition and Reusable Behavior in Dart
+Understand mixin, with, on and mixin class.
+Apply multiple mixins to a single class.
+Understand mixin method resolution and super.
+Distinguish inheritance, interfaces, mixins and composition.
+Understand dependency injection as a form of composition.
+Design reusable services in realistic mobile applications.
+Identify tightly coupled and poorly structured OOP code.
+
+
+1. Why do we need mixins?
+Imagine you are developing an application with three kinds of users:
+- Customer
+- Administrator
+- DeliveryPartner
+All three may need logging functionality.
+
+Without mixins, you might write the same logging method in three separate classes.
+
+That violates the DRY principle — Don't Repeat Yourself.
+
+A mixin lets you define a behavior once and apply it to multiple classes.
+
+
+
+
+mixin Logger{
+  void log(String message){
+     print("Log: $message");
+  }
+}
+
+
+class Customer with Logger{
+  void placeOrder() {
+    log('Customer placed an order');
+  }
+}
+
+class Administrator  with Logger{
+  void createUser(){
+    log('Administrator created a user');
+  }
+}
+
+
+class DelieveryPartner with Logger{
+  void delievery(){
+    log('Deliever your order');
+  }
+}
+
+
+
+void main(){
+  // object creation
+  final customer = Customer();
+  final admin   = Administrator();
+   
+  customer.placeOrder(); 
+  admin.createUser();
+}
+
+
+
+What is the difference between extends and with?
+
+4. What is the difference between extends and with?
+These can look similar because both make functionality available to a class.
+
+However, they express different design intentions.
+
+extends establishes a superclass relationship.
+
+with applies reusable behavior supplied by a mixin.
+
+
+
+
+
+
+mixin Logger{
+  void log(String message){
+     print("LOG: $message");
+  }
+}
+
+
+mixin Validator{
+  bool isValidName(String name){
+     return name.trim().isNotEmpty;
+  }
+}
+
+// Concreate class using mixin
+class UserService with Logger, Validator{
+   void register(String name){
+       if(!isValidName(name)){
+         log('Registration rejected');
+         return;
+       }
+
+       log('Registered: $name');
+   }
+}
+
+
+void main(){
+  final service = UserService();
+  service.register('Arfat');
+  service.register('');
+}
+
+
+
+
+
+
+
+What happens when multiple mixins provide the same method?
+The order of mixins matters.
+
+Dart applies mixins from left to right, with the rightmost mixin closest to the resulting class in the method-resolution chain.
+
+
+mixin First{
+   void greet() {
+    print('Hello from First');
+  }
+}
+
+
+mixin Second{
+    void greet() {
+    print('Hello from Second');
+  }
+}
+
+
+class Combine with First,Second{}
+
+
+void main(){
+  final result = Combine();
+
+  result.greet();
+}
+
+
+7. Using super inside a mixin
+Dart allows a mixin to use super when the appropriate superclass constraint is declared.
+
+
+
+
+
+
+class Worker{
+  void work(){
+     print('Worker performs a task');
+  }
+}
+
+
+
+mixin LoggedWork on Worker{
+  @override
+  void work(){
+    print('Before task');
+    super.work();
+    print('After work');
+  }
+}
+
+class Developer extends Worker with LoggedWork{
+
+}
+
+
+
+
+  void main() {
+  final developer = Developer();
+  developer.work();
+}
+
+
+
+
+class Base{
+  void execute(){
+    print('base');
+  }
+}
+
+
+
+mixin First on Base{
+  @override
+  void execute(){
+    print('First before');
+    super.execute();
+  }
+}
+
+
+mixin Second on Base{
+  @override
+  void execute(){
+    print('Second before');
+    super.execute();
+  }
+}
+
+
+class Service extends Base with  First, Second{}
+
+
+
+void main(){
+  Service().execute();
+}
+
+
+
+
+
+
+C. Composition — Building objects from other objects
+11. What is composition?
+Composition means constructing one object using other objects as components.
+
+For example:
+- A car has an engine.
+- An order has order items.
+- A notification manager has a notification sender.
+- A mobile application has repositories and services.
+Consider:
+class Engine {
+  void start() {
+    print('Engine started');
+  }
+}
+
+class Car {
+  final Engine engine;
+
+  Car(this.engine);
+
+  void startCar() {
+    engine.start();
+    print('Car is ready');
+  }
+}
+
+
+The Car does not extend Engine.
+
+Instead, it has an Engine.
+
+This is known as the has-a relationship.
+
+ */
+
 
