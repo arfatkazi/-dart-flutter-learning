@@ -183,4 +183,38 @@ void main() {
   };
   print(products[101]?['name']);
   print(products[102]?['stock']);
+
+
+    // spread operator
+    final oldProducts = ['mouse', 'keyboards'];
+    final allProducts = [...oldProducts, 'PS5'];
+    print(allProducts);
+
+    // final num1 = [101, 45, 66, 788, 321, 547];
+    // final num2 = [110, 87, 45, 213, 789, 543];
+
+    // final merge = [...num1, ...num2];
+    // print(merge);
+
+    // final num1 = [101, 45, 66, 788, 321, 547];
+    // final num2 = [110, 87, 45, 213, 789, 543];
+    // this insert entire list as element
+    // final merge = [num1, num2];
+    // print(merge);
+
+    // spread with set
+    // final num1 = [101, 45, 66, 788, 321, 547];
+    // final num2 = [110, 87, 45, 213, 789, 543];
+
+    // final allIds = <int>{...num1, ...num2};
+    // print(allIds);
+
+    final original = {'mouse': 1500, 'keyboard': 2400};
+
+    // final updated = {...original, 'Headset': 5000, 'PC': 96000};
+    // nullable spread oeprator
+    // final updated = {...?original, 'Headset': 5000, 'PC': 96000};
+
+    // print(updated);
+
 }
