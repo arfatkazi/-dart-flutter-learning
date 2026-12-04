@@ -52,4 +52,77 @@ void main() {
   print(shoppingCart['price']);
   print(shoppingCart['isAvailable']);
 
+
+  /*
+             Map
+1. what is map in dart
+A map stores information as key-value pairs
+
+Every key must be unique but values can be repeated
+
+*/
+
+void main() {
+  int id = 101;
+  String name = 'wireless monitor';
+  int price = 19499;
+  int stock = 1;
+
+  final products = {
+    'id': 101,
+    'product': 'wireless monitor',
+    'price': 19499,
+    'stock': 5,
+  };
+  print(products.keys);
+  print(products.values);
+  print(products['product']);
+  print(products['stock']);
+
+  // understanding Map<k,v> k represent the key and v represent the value
+
+  Map<String, int> productPrices = {
+    'Laptop': 15000,
+    'Mobile': 34900,
+    'Remote': 4500,
+  };
+
+  print(productPrices);
+
+  Map<int, String> users = {101: 'Arfat', 450: 'Atish sir', 324: 'rakesh sir'};
+
+  print(users);
+
+  Map<String, Object> shoppingCart = {
+    'id': 102,
+    'product': 'PS5',
+    'categories': 'Electronic',
+    'price': 70000,
+    'isAvailable': true,
+  };
+
+  print(shoppingCart['id']);
+  print(shoppingCart['product']);
+  print(shoppingCart['price']);
+  print(shoppingCart['isAvailable']);
+
+
+  
+  //Five ways to  Creating Maps
+  final prices = <String, int>{'Mouse': 5000, 'Keyboard': 3400};
+
+  // B. Empty set
+  final cart = <int, String>{};
+
+  // C.  using the constructor
+
+  final user = Map<int, String>();
+
+  // D. Constant Map
+  const settings = <String,Object>{
+    'theme' : 'dark',
+    'language' : 'en',
+  }
+
+
 }
