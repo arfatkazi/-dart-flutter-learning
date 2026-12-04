@@ -169,4 +169,18 @@ void main() {
   for (final entry in product.entries) {
     print('${entry.key}: ${entry.value}');
   }
+
+   final products = <int, Map<String, Object>>{
+    101: {'name': 'Amul milk', 'price': 23000, 'stock': 50},
+    
+    102: {'name': 'Amul milk', 'price': 23000, 'stock': 50},
+
+    103: {'name': 'Amul milk', 'price': 23000, 'stock': 50},
+
+    104: {'name': 'Amul milk', 'price': 23000, 'stock': 50},
+
+    105: {'name': 'Dairy milk', 'price': 10, 'stock': 200},
+  };
+  print(products[101]?['name']);
+  print(products[102]?['stock']);
 }
