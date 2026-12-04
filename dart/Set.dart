@@ -52,6 +52,71 @@ void main() {
      'Books',
   };
 // const set cannot be modified
+
+
+
+
+ // important set operations
+
+  // 1. add
+  final products = <String>{'Mouse', 'keyobard', 'GPU', 'PS5'};
+
+  print(products.add('Samsung galaxy s25'));
+  print(products.add('Iphone 17'));
+  print(products.add('Mouse'));
+
+  products.addAll({'Headset', 'USB cable'});
+
+  print(products);
+
+  // remove an element
+  final ids = {101, 560, 390, 245};
+  print(ids.remove(560));
+  print(ids.remove(999));
+  print(ids);
+
+  // contains
+  print(ids.contains(101));
+  print(ids.contains(560));
+
+  // removeall and removewhere
+  final prices = <int>{250, 679, 321, 267, 890};
+  prices.removeAll({299, 499});
+  prices.removeWhere((price) => price > 2000);
+
+  print(prices);
+
+  // mathematical set operations
+  /* 
+    1. Union 
+    2. Intersection
+    3. Difference
+  */
+
+  final setA = <int>{1, 2, 3, 4, 5};
+  final setB = <int>{3, 4, 5, 6};
+
+  final result1 = setA.union(setB); // union
+  print('Union set: $result1');
+  // real world example suppose you want to combine two product categories from two users without duplicates.
+  final result2 = setA.intersection(setB);
+  print('Intersection: $result2');
+  // real world example suppose you want to find permission shared by two roles
+  final result3 = setA.difference(setB);
+  print('Difference: $result3');
+
+  // Iterating over a set
+
+  final prodcutIds = <int>{101, 665, 340};
+
+  for (final id in prodcutIds) {
+    print('Product ID: $id');
+  }
+
+
+
+
+
+  
 } 
 
-*/
