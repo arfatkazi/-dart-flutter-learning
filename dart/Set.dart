@@ -116,7 +116,41 @@ void main() {
 
 
 
+  // converting Lists and sets
 
+  final ids = [101, 245, 678, 432, 213];
+  final uniqueIds = ids.toSet();
+  final cleanList = uniqueIds.toList();
+  print(uniqueIds);
+  print(cleanList);
+
+
+
+
+
+  class Product {
+  final int ids;
+  final String name;
+
+  Product(this.name, this.ids);
+}
+
+void main() {
+  // sets of objects
+  final products = <Product>{Product('Arfat', 101), Product('Rohan', 101)};
+  print(products.length);
+
+
+  /*                    List                    Set 
   
-} 
+  1. stores           values                  unique value
+  2. duplicates       Allowed                 Not allowed
+  3. indexed access   Yes                        No
+  4. typical use     Product catalogue       Unique Product IDS       
+  5. Example         [43,67,8]               {76,43}
+  
+  */ 
+}
+  
+
 
