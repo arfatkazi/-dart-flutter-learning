@@ -146,5 +146,27 @@ void main() {
     print("Rejected: $error");
   }
 
+     // Map properties and iteration
 
+  final product = <String, int>{
+    'Ipad': 13000,
+    'Mouse': 34500,
+    'Keyboard': 65000,
+    'Headset': 32000,
+  };
+
+  print('Length: ${product.length}');
+  print('Keys: ${product.keys}');
+  print('Values: ${product.values}');
+  print('Empty: ${product.isEmpty}');
+  print('Entry: ${product.entries}');
+  // For Each
+  product.forEach((name, price) {
+    print("Product: $name | price: $price");
+  });
+
+  // Entries
+  for (final entry in product.entries) {
+    print('${entry.key}: ${entry.value}');
+  }
 }
