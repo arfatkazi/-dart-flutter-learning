@@ -124,5 +124,27 @@ void main() {
     'language' : 'en',
   }
 
+   try {
+    final users = <String, Object?>{
+      'id': 101,
+      'name': 'Arfat',
+      'designation': 'IT',
+      'age': 26,
+      'isAvailable': null,
+    };
+
+    final city = users['city'] ?? 'Not Provided';
+    users['shift'] = 'Morning';
+    users['shift'] = 'Evening';
+    print(city);
+    users.putIfAbsent('Leave', () => 'Today');
+    users.remove('age');
+    print(users.containsValue('Evening'));
+    print(users.containsKey('Evening'));
+    print(users);
+  } catch (error) {
+    print("Rejected: $error");
+  }
+
 
 }
