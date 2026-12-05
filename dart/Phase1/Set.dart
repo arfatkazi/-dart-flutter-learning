@@ -224,10 +224,81 @@ void main() {
   ];
   print(combination);
 
+
+
+
   */
 
    
+/* 
+  // Advanced concept 
+      class Products {
+  final int id;
+  final String name;
+  final int price;
+  final isAvailable;
 
+  const Products({
+    required this.id,
+    required this.name,
+    required this.price,
+    required this.isAvailable,
+  });
+
+  void displayInfo() {
+    print('-------------');
+    print('ID: $id');
+    print('Product: $name');
+    print('Price: $price');
+    print('Isavailable: $isAvailable');
+  }
+}
+
+void main() {
+  final products = <Products>[
+    const Products(id: 101, name: 'Keyboard', price: 12500, isAvailable: true),
+    const Products(id: 102, name: 'Mouse', price: 12500, isAvailable: false),
+    const Products(id: 103, name: 'Headset', price: 12500, isAvailable: true),
+    const Products(id: 104, name: 'Cooler', price: 12500, isAvailable: false),
+    const Products(id: 105, name: 'Xbox', price: 16900, isAvailable: true),
+  ];
+
+  final availableProduct = [
+    for (final product in products)
+      if (product.isAvailable) product.name,
+  ];
+  print(availableProduct);
+
+  // destructing on set
+
+  final prices = [100, 200, 500, 321];
+  final [first, second, ...three] = prices;
+  print(first);
+  print(second);
+  print(three);
+
+  // destructing with map
+
+  final cart = <String, Object>{
+    'name': 'MB whey protein',
+    'price': 3400,
+    'isAvailable': true,
+  };
+
+  if (cart case {
+    'name': String name,
+    'price': String price,
+    'isAvailable': String isAvailable,
+  }) {
+    print('Name: $name');
+    print('price: $price');
+    print('isAvailable: $isAvailable');
+  }
+}
+
+  
+  
+  */
 
 
 
