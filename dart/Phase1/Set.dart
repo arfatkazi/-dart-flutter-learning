@@ -201,5 +201,36 @@ void main() {
   final squares = [for (final number in numbers) number * number];
 
   print(squares);
+
+  /* final prices = <int>[101, 567, 432, 7665, 342, 213, 890];
+
+  // collection for
+  // final doublePrice = [for (final price in prices) price * 2];
+  // print(doublePrice);
+
+  //collection for with if
+  // final expensivePrice = [
+  //   for (final price in prices)
+  //     if (price >= 1500) price,
+  // ];
+
+  // print(expensivePrice);
+  final colors = ['red', 'blue'];
+  final sizes = ['10', '5'];
+
+  final combination = [
+    for (final color in colors)
+      for (final size in sizes) '$color- $size',
+  ];
+  print(combination);
+
+  */
+
+   
+
+
+
+
+
 }
   
