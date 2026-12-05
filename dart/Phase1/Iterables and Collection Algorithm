@@ -1,1 +1,13 @@
+/*
+   1. what is iterables
+   An iterable is a collection like interface that aloows you to access elements sequentially
+   in Dart Lists and Sets implement Iterables
 
+*/
+
+void main() {
+  final numbers = <int>[10, 44, 32, 67, 21];
+  Iterable<int> result = numbers.where((number) => number > 20);
+
+  print(result);
+}
