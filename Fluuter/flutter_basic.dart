@@ -59,3 +59,48 @@ class DeveloperApp extends StatelessWidget {
 }
 
 */
+
+/*
+
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  runApp(DeveloperApp());
+}
+
+class DeveloperApp extends StatelessWidget {
+  const DeveloperApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.verified_user, size: 70, color: Colors.blue),
+              SizedBox(height: 10),
+
+              Text(
+                'My name is Arfat Kazi.',
+                style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+              ),
+              SizedBox(height: 10),
+              Text(
+                'Application Developer',
+                style: TextStyle(
+                  fontSize: 15,
+                  backgroundColor: Color(90),
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+*/
