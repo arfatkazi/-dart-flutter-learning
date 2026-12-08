@@ -62,10 +62,10 @@ class DeveloperApp extends StatelessWidget {
 
 /*
 
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 void main() {
-  runApp(DeveloperApp());
+  runApp(const DeveloperApp());
 }
 
 class DeveloperApp extends StatelessWidget {
@@ -73,27 +73,47 @@ class DeveloperApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return const MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        body: Center(
+        body: SafeArea(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.verified_user, size: 70, color: Colors.blue),
+              Icon(
+                Icons.supervised_user_circle_rounded,
+                size: 80,
+                color: Colors.blue,
+              ),
               SizedBox(height: 10),
 
               Text(
-                'My name is Arfat Kazi.',
-                style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+                'Arfat Kazi.',
+                style: TextStyle(fontSize: 40, fontWeight: FontWeight.w800),
               ),
               SizedBox(height: 10),
               Text(
-                'Application Developer',
+                'Aspiring Flutter Developer',
                 style: TextStyle(
-                  fontSize: 15,
-                  backgroundColor: Color(90),
+                  fontSize: 20,
+                  color: Colors.blueAccent,
                   fontWeight: FontWeight.bold,
+                ),
+              ),
+
+              SizedBox(height: 10),
+              Text(
+                'Learning Dart and Flutter and Building modern mobile apps ',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 28, fontWeight: FontWeight.w200),
+              ),
+              SizedBox(height: 10),
+              Text(
+                'Goal: Mobile App Engineer',
+                style: TextStyle(
+                  fontSize: 20,
+                  backgroundColor: Colors.blueAccent,
+                  color: Colors.white,
                 ),
               ),
             ],
@@ -103,4 +123,5 @@ class DeveloperApp extends StatelessWidget {
     );
   }
 }
+
 */
