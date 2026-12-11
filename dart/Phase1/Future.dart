@@ -28,3 +28,29 @@ void main() {
   print('Loading started.....');
 }
 */
+// Future<String> fetchProduct() async {
+//   return Future<String>.error(StateError('Product unavailable.'));
+// }
+
+// Future<void> main() async {
+//   try {
+//     final product = await fetchProduct();
+//     print(product);
+//   } on StateError catch (error) {
+//     print('Failed: ${error.message}');
+//   }
+// }
+
+Future<String> fetchUsername() {
+  return Future<String>.delayed(const Duration(seconds: 2), () => 'Arfat');
+}
+
+void main() {
+  print('Fetching user.....');
+
+  fetchUsername().then((username) {
+    print('Username: $username');
+  });
+
+  print('Other work continues');
+}
