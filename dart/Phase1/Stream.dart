@@ -200,6 +200,55 @@ Future<void> main() async{
 }
 
 
+//  Listening with .listen()
 
+
+// Another approach is .listen(), which registers callbacks that receive data events as they arrive.
+
+import 'dart:async';
+
+
+
+Stream<String> orderUpdates() async*{
+  yield 'Order placed';
+
+  await Future.delayed(
+    const Duration(seconds: 1),
+  );
+
+  yield 'Preparing Food';
+
+  await Future.delayed(
+    const Duration(seconds: 2),
+  );
+
+  yield 'Out for deleivery';
+}
+
+
+Future<void> main() async{
+  final completed = Completer<void>();
+
+  orderUpdates().listen(
+    (status) {
+      print('Status: $status');
+    },
+
+    onError: (Object error) {
+      print('Error: $error');
+    },
+
+    onDone: () {
+      print('No more update');
+      completed.complete();
+    },
+
+    
+  );
+
+  await completed.future;
+}
+
+The .listen() method returns a StreamSubscription<T>, which provides control over the subscription, including pausing, resuming and cancelling it.
 
 */
