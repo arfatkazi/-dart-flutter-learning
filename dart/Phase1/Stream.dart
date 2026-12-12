@@ -167,10 +167,29 @@ Counting completed
 
 
 
+//Understanding yield and yield*
+
+
+Stream<int> firstNumber() async*{
+   yield 1;
+   yield 2;
+}
+
+
+Stream<int> allNumbers() async*{
+   yield*  firstNumber();
+
+   yield 3;
+   yield 4;
+}
 
 
 
-
+Future<void> main() async{
+  await for(final number in allNumbers()){
+    print('Number: $number');
+  }
+}
 
 
 
