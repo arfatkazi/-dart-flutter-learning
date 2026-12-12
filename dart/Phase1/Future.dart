@@ -28,6 +28,9 @@ void main() {
   print('Loading started.....');
 }
 */
+
+/*
+
 // Future<String> fetchProduct() async {
 //   return Future<String>.error(StateError('Product unavailable.'));
 // }
@@ -54,3 +57,39 @@ void main() {
 
   print('Other work continues');
 }
+
+
+// Future<int> fetchPrice() {
+//   return Future<int>.value(1500);
+// }
+
+// Future<void> main() async {
+//   final discountedPrice = fetchPrice().then((price) {
+//     return price - 300;
+//   });
+
+//   final result = await discountedPrice;
+//   print('Final price: $result');
+// }
+
+// Future<int> fetchPrice() {
+//   return Future<int>.value(1000);
+// }
+
+// Future<void> main() async {
+//   await fetchPrice()
+//       .then((price) {
+//         print('Original price: $price');
+//         return price * 2;
+//       })
+//       .then((price) {
+//         print('After doubling: $price');
+//         return price - 300;
+//       })
+//       .then((price) {
+//         print('Final Price: $price');
+//       });
+// }
+
+*/
+
