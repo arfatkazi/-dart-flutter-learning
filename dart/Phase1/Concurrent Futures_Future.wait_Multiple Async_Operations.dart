@@ -1,3 +1,4 @@
+/*
 // Sequential concept
 
 Future<String> fetchUser() async {
@@ -56,3 +57,19 @@ Future<void> main() async {
   print('Elapsed: ${stopWatch.elapsedMilliseconds}ms');
 }
 
+Future<int> fetchPrice(String name, int delayMilliseconds, int price) async {
+  await Future.delayed(Duration(milliseconds: delayMilliseconds));
+  print('Finished loading $name');
+  return price;
+}
+
+Future<void> main() async {
+  final prices = await Future.wait<int>([
+    fetchPrice('Mouse', 900, 15000),
+    fetchPrice('Keyboard', 300, 2000),
+    fetchPrice('Headset', 600, 4500),
+  ]);
+
+  print('Price: $prices');
+}
+*/
