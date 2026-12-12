@@ -72,4 +72,37 @@ Future<void> main() async {
 
   print('Price: $prices');
 }
+
+
+import 'dart:async';
+
+Future<String> fetchUser() async {
+  await Future.delayed(const Duration(milliseconds: 300));
+
+  return 'Arfat';
+}
+
+Future<List<String>> fetchProduct() async {
+  await Future.delayed(const Duration(milliseconds: 500));
+
+  return ['Motherboard', 'Laptop'];
+}
+
+Future<int> fetchCartTotal() async {
+  await Future.delayed(const Duration(milliseconds: 400));
+  return 4500;
+}
+
+Future<void> main() async {
+  final (user, products, total) = await (
+    fetchUser(),
+    fetchProduct(),
+    fetchCartTotal(),
+  ).wait;
+
+  print('User: $user');
+  print('Products: $products');
+  print('Cart Total: $total');
+}
+
 */
