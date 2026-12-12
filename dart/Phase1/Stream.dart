@@ -73,5 +73,59 @@ await for waits for data events and processes them one by one until the Stream c
 
 This example does not add time delays between numbers. It simply introduces Stream consumption.
 
+void main() async {
+  final numbers = Stream<int>.fromIterable([101, 102, 107, 69]);
 
+
+  await for(final number in numbers){
+    print('Number: $number');
+  }
+
+  print('Stream completed');
+}
+
+
+
+
+ for loop vs await for
+
+
+Regular loop:
+ for (final item in products) {
+  print(item);
+}
+
+
+Asynchronous Stream loop:
+
+await for(final item in products){
+print('Item: $item);
+
+The first receives elements from an Iterable.
+
+The second receives asynchronous events from a Stream.
+
+await for must be used in an asynchronous function
+
+
+What is async*?
+In Phase 8, you used async to create functions that return Futures.
+
+Now you'll use async*, which defines an asynchronous generator that produces a Stream.
+
+
+Stream<int> generateNumbers() async*{
+   yield 10;
+   yield 20;
+   yield 30;
+   yield 40;
+
+
+}
+
+Future<void> main() async{
+  await for(final number in generateNumbers()){
+    print('Recieved: $number');
+  }
+}
 */
