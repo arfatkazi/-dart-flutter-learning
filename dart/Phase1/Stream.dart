@@ -29,9 +29,27 @@ Typical use	           Fetch user profile once	             Receive live locatio
 Generator syntax	             async	                               async*
 
 
+. Real-world example
+Imagine a food-delivery application.
+
+The customer places an order, and the order status changes:
+1. Order Placed
+   
+   The restaurant receives the order.
+2. Preparing Food
+   
+   The kitchen begins preparing it.
+3. Out for Delivery
+   
+   The delivery agent picks up the order.
+4. Delivered
+   
+   The final status arrives.
+
+Instead of fetching the status once with a Future, a Stream can deliver each new status as it becomes available.
 
 
-
+// Creating a Stream using Stream.fromIterable()
 
 
 
