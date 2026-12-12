@@ -128,4 +128,51 @@ Future<void> main() async{
     print('Recieved: $number');
   }
 }
+
+
+
+// Streams with Time Delays
+
+Stream<int> countNumbers() async* {
+  for (int i = 1; i <= 5; i++) {
+    await Future.delayed(const Duration(seconds: 2));
+
+    yield i;
+  }
+}
+
+Future<void> main() async {
+  try {
+    print('Counting started');
+    await for (final count in countNumbers()) {
+      print('Count: $count');
+    }
+
+    print('Count finished');
+  } catch (error) {
+    print('Rejected: $error');
+  }
+}
+
+
+Counting started
+Count: 1
+Count: 2
+Count: 3
+Count: 4
+Count: 5
+Counting completed
+
+
+
+
+
+
+
+
+
+
+
+
+
 */
