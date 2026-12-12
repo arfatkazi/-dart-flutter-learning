@@ -370,4 +370,57 @@ Future<void> main() async {
   print('Total Updates: $totalUpdates');
 }
 
+
+
+
+
+
+import 'dart:async';
+
+Stream<String> productUpdates() async*{
+  yield 'Mouse';
+
+  await Future.delayed(
+       const Duration(milliseconds: 300),
+  );
+
+
+  yield 'Keyboard';
+
+  await Future.delayed(
+       const Duration(milliseconds: 300),
+  );
+
+
+  yield 'Gaming Headset';
+}
+
+
+Future<void> main() async{
+  final subscription = productUpdates().listen(
+    (product) {
+         print('Product: $product');
+    },
+
+    
+  ); 
+
+  await subscription.asFuture<void>();
+  print('All product recieved');
+}
+
+/* 
+
+- productUpdates() creates a Stream.
+- .listen() starts listening to its events.
+- The callback receives each product.
+- subscription.asFuture<void>() lets main() await successful completion of the Stream.
+We use asFuture() only for this simple demonstration. It replaces the subscription's
+ onDone and onError handlers with Future-completion handling, 
+ so don't combine it casually with those callbacks.
+
+ */
+
+
+
 */
