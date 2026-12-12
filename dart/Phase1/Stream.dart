@@ -291,4 +291,37 @@ Important: Not every Stream automatically closes after an error.
 Some Streams can emit additional data after an error, 
 depending on their implementation and how they're consumed
 
+
+
+
+
+
+
+
+Flutter Connection
+11. Where are Streams used in Flutter?
+Streams are especially useful for interfaces that respond to changing information.
+
+For example, a Flutter app can subscribe to:
+- Chat messages arriving from a server.
+- Live location updates.
+- A database query that emits changes.
+- User authentication state changes.
+- Download-progress events.
+- Order-status updates.
+Flutter provides StreamBuilder<T> for rebuilding a portion of the widget tree in response to Stream snapshots.
+StreamBuilder<String>(
+  stream: orderStatusStream,
+  builder: (context, snapshot) {
+    if (snapshot.hasError) {
+      return const Text('Unable to load order status');
+    }
+
+    if (!snapshot.hasData) {
+      return const CircularProgressIndicator();
+    }
+
+    return Text('Status: ${snapshot.data}');
+  },
+)
 */
