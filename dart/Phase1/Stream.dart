@@ -51,11 +51,27 @@ Instead of fetching the status once with a Future, a Stream can deliver each new
 
 // Creating a Stream using Stream.fromIterable()
 
+void main() async {
+  final numbers = Stream<int>.fromIterable([101, 102, 104, 69]);
+
+  await for(final number in numbers){
+    print('numbers : $number');
+
+  }
+
+  print('Stream completed');
+}
 
 
 
 
+Stream<int> means every data event has type int.
 
+Stream.fromIterable() creates a Stream from an existing collection.
+
+await for waits for data events and processes them one by one until the Stream closes.
+
+This example does not add time delays between numbers. It simply introduces Stream consumption.
 
 
 */
