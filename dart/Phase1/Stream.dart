@@ -324,4 +324,50 @@ StreamBuilder<String>(
     return Text('Status: ${snapshot.data}');
   },
 )
+
+// challenge
+Stream<String> trackOrder() async* {
+  final statuses = [
+    'Order Placed',
+    'Order Confirmed',
+    'Preparing Food',
+    'Out for Delivery',
+    'Delivered',
+  ];
+
+  for (final status in statuses) {
+    
+    await Future.delayed(
+      const Duration(milliseconds: 300),
+    );
+
+    // TODO 2: Emit status using yield.
+    yield status;
+  }
+}
+
+Future<void> main() async {
+  int totalUpdates = 0;
+
+  print('Order tracking started');
+
+    await for(final order in trackOrder()){
+      print('Order: $order');
+      totalUpdates++;
+
+      if (order == 'Delivered') {
+      print(
+        'Your order has been delivered successfully!',
+      );
+    }
+
+    }
+
+
+
+
+
+  print('Total Updates: $totalUpdates');
+}
+
 */
