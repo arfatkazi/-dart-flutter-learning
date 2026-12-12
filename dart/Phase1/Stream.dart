@@ -253,5 +253,42 @@ The .listen() method returns a StreamSubscription<T>, which provides control ove
 including pausing, resuming and cancelling it.
 
 
+//Streams and Error Handling
+
+
+Stream<int> generateNumber() async* {
+  yield 1;
+  yield 2;
+
+  throw StateError('Stream failed');
+}
+
+Future<void> main() async {
+  try {
+    await for (final number in generateNumber()) {
+      print('Number: $number');
+    }
+  } on StateError catch (error) {
+    print('Error: ${error.message}');
+  }
+}
+
+
+
+
+
+
+
+
+What happened?
+The generator emitted two values, then threw an exception.
+
+That exception became an error event from the Stream.
+
+The await for loop received the error and threw it to the surrounding try-catch, terminating that loop.
+
+Important: Not every Stream automatically closes after an error. 
+Some Streams can emit additional data after an error, 
+depending on their implementation and how they're consumed
 
 */
