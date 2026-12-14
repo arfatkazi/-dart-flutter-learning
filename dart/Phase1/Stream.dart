@@ -589,6 +589,23 @@ Future<void> main() async {
 
 // once the value 22 print  the condition will fail because after the 22 number is odd
 
+Future<String> fetchProductNames(int id) async {
+  await Future.delayed(const Duration(seconds: 1));
+
+  return 'Product: $id';
+}
+
+Future<void> main() async {
+  final productIds = Stream<int>.fromIterable([101, 203, 102, 103, 111]);
+
+  final productNames = productIds.asyncMap((id) => fetchProductNames(id));
+
+  print(productNames);
+
+  await for (final id in productNames) {
+    print('Id: $id');
+  }
+}
 
   */
 
