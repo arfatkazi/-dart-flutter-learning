@@ -532,6 +532,29 @@ Future<void> main() async {
     print('Status: $status');
   }
 }
+Future<void> main() async {
+  final updates = Stream<String>.fromIterable([
+    'Connected',
+    'Order Placed',
+    'Order Placed',
+    'Hearbeat',
+    'Preparing food',
+    'Preparing food',
+    'Out for delievery',
+  ]);
+  final processed = updates
+      .where((event) => event != 'Connected')
+      .where((event) => event != 'Hearbeat')
+      .distinct()
+      .map((event) => event.toUpperCase());
+
+  print(processed);
+
+  await for (final event in processed) {
+    print('Status: $event');
+  }
+}
+// this is called stream transformation pipeline
 
   */
 
