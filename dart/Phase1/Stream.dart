@@ -421,6 +421,62 @@ We use asFuture() only for this simple demonstration. It replaces the subscripti
 
  */
 
+/////////////////////////////////////////////
+Stream tansformation 
+/*
+  what is stream Transformation
+  A stream transformation takes an existing stream and 
+  created another stream whose events have been modified
 
+
+  example in food deleivery application  we got duplicate status
+  order placed 
+  order placed
+  preparing food
+  preparing food
+  out for delivery
+  deleivered
+
+  these all are duplicates statuses
+  ui need only meaningful changes 
+
+
+      Raw stream
+       incoming events, including duplicates
+             |
+      Filter with where()
+             |
+      Remove repeated events  with distinct()
+             |
+      format with map()
+             |
+     Flutter UI or another consumer
+        recieves processed events
+
+
+        Future<void> main() async {
+  final numbers = Stream<int>.fromIterable([1, 2, 3, 4, 69, 87, 32]);
+  final squares = numbers.map((number) {
+    return number * number;
+  });
+
+  print(squares);
+  await for (final square in squares) {
+    print('Squares: $square');
+  }
+}
+
+Future<void> main() async {
+  final prices = Stream<int>.fromIterable([299, 1500, 4300]);
+  final result = prices.map<String>((price) => '$price');
+
+  print(result);
+
+  await for (final price in result) {
+    print('Price: $price');
+  }
+}
 
 */
+
+
