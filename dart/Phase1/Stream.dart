@@ -556,6 +556,40 @@ Future<void> main() async {
 }
 // this is called stream transformation pipeline
 
+
+///////// takewhile() and skipwhile()
+
+// takeWhile() and skipWhile()
+
+Future<void> main() async {
+  final numbers = Stream<int>.fromIterable([
+    2,
+    4,
+    6,
+    8,
+    22,
+    9,
+    11,
+    23,
+    24,
+    26,
+    37,
+    39,
+    45,
+  ]);
+
+  // final even = numbers.takeWhile((number) => number.isEven);
+  final even = numbers.skipWhile((number) => number.isEven);
+
+  print(even);
+  await for (final number in even) {
+    print('Even: $number');
+  }
+}
+
+// once the value 22 print  the condition will fail because after the 22 number is odd
+
+
   */
 
 
