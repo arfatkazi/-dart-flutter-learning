@@ -477,6 +477,65 @@ Future<void> main() async {
   }
 }
 
+//  where() operator - filter incoming data events based on a condition.
+
+Future<void> main() async {
+  final stockLevels = Stream<int>.fromIterable([5, 0, 3, 0, 10]);
+
+  final availableStocks = stockLevels.where((stock) => stock > 0);
+  await for (final stock in availableStocks) {
+    print('Available Stock: $stock');
+  }
+}
+
+*/
+// take and skip
+
+// Future<void> main() async {
+/* take operator
+  final notification = Stream<String>.fromIterable([
+    'Order confirmed',
+    'Order placed',
+    'Order recieved',
+    'Order Deleivered',
+  ]);
+
+  // final firstThree = notification.take(3);
+
+  // await for (final notify in firstThree) {
+  //   print('Notification: $notify');
+  // }
+
+    // skip operator
+
+  final productId = Stream<int>.fromIterable([101, 102, 103, 104, 105]);
+  final product = productId.skip(2);
+
+  await for (final id in product) {
+    print('ID: $id');
+  }
+  ;
+}
+
+Future<void> main() async {
+  final statuses = Stream<String>.fromIterable([
+    'Order placed',
+    'Order placed',
+    'Order confirmed',
+    'Order delievered',
+    'Order delievered',
+    'Order rating',
+  ]);
+
+  final uniqueStatus = statuses.distinct();
+  await for (final status in uniqueStatus) {
+    print('Status: $status');
+  }
+}
+
+  */
+
+
 */
 
 
